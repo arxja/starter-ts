@@ -1,3 +1,1 @@
-# <name_placeholder>
-
-_description_
+# pkg-placeholder

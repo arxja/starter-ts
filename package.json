@@ -1,12 +1,19 @@
 {
-  "name": "name_placeholder",
+  "name": "pkg-placeholder",
   "type": "module",
   "version": "0.0.0",
   "packageManager": "pnpm@12.23.0",
   "description": "_description_",
   "author": "Arash Jafari",
   "license": "MIT",
+  "homepage": "https://github.com/arxja/pkg-placeholder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arxja/pkg-placeholder.git"
+  },
+  "bugs": "https://github.com/arxja/pkg-placeholder/issues",
   "keywords": [],
+  "sideEffects": false,
   "exports": {
     ".": "./dist/index.mjs",
     "./package.json": "./package.json"
@@ -20,36 +27,31 @@
     "dev": "tsdown --watch",
     "knip": "knip",
     "lint": "eslint --cache",
+    "release": "bumpp",
     "start": "tsx src/index.ts",
-    "test:b": "vitest",
-    "test": "pnpm run build && vitest",
+    "test": "vitest run",
+    "test:pkg": "pnpm run build && vitest run",
     "typecheck": "tsc",
-    "ci": "pnpm run lint && pnpm run typecheck && pnpm run knip && pnpm run test"
+    "ci": "pnpm run lint && pnpm run typecheck && pnpm run knip && pnpm run test:pkg"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "catalog:lint",
-    "@types/bun": "catalog:core",
-    "@types/node": "catalog:core",
-    "@vitest/coverage-v8": "catalog:test",
-    "eslint": "catalog:lint",
-    "eslint-plugin-slop": "catalog:lint",
-    "eslint-plugin-sonarjs": "catalog:lint",
-    "knip": "catalog:lint",
-    "nano-staged": "catalog:git",
-    "publint": "catalog:lint",
-    "simple-git-hooks": "catalog:git",
-    "tsdown": "catalog:build",
+    "@antfu/eslint-config": "catalog:cli",
+    "@types/bun": "catalog:types",
+    "@types/node": "catalog:types",
+    "bumpp": "catalog:cli",
+    "eslint": "catalog:cli",
+    "eslint-plugin-slop": "catalog:cli",
+    "eslint-plugin-sonarjs": "catalog:cli",
+    "knip": "catalog:cli",
+    "nano-staged": "catalog:cli",
+    "publint": "catalog:cli",
+    "simple-git-hooks": "catalog:cli",
+    "tsdown": "catalog:cli",
     "tsdown-stale-guard": "catalog:test",
-    "tsnapi": "catalog:api",
-    "tsx": "catalog:build",
-    "typescript": "catalog:core",
-    "vite": "catalog:build",
+    "tsnapi": "catalog:test",
+    "tsx": "catalog:cli",
+    "typescript": "catalog:cli",
+    "vite": "catalog:cli",
     "vitest": "catalog:test"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm i --frozen-lockfile --ignore-scripts --offline && pnpm run ci && pnpx nano-staged"
-  },
-  "nano-staged": {
-    "*.{js,ts,tsx,json,css,md,yaml,vue}": "eslint --fix --no-warn-ignored"
   }
 }
